@@ -18,7 +18,7 @@ Modify the `.env` file as described in step 4 of the manual setup. Make sure to 
 MONGO=mongodb://mongo:27017/esmBot
 ```
 You should then modify the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
-```
+```json
 {
   "lava": [
     { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass" }
