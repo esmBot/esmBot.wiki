@@ -13,9 +13,9 @@ cd ~
 git clone https://github.com/esmBot/esmBot
 cd esmBot
 ```
-Modify the `.env` file as described in step 4 of the manual setup. Make sure to change the `MONGO` option to this, however:
+Modify the `.env` file as described in step 5 of the manual setup. Make sure to change the `DB` option to this, however:
 ```
-MONGO=mongodb://mongo:27017/esmBot
+DB=mongodb://mongo:27017/esmBot
 ```
 You should then modify the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
 ```json
@@ -35,19 +35,40 @@ Finally, start the bot by running `docker-compose up -d`.
 #### Debian/Ubuntu
 The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
-sudo apt-get install git build-essential ffmpeg mongodb nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev
+sudo apt-get install git build-essential ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev
 ```
 You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php).
 
 #### Arch/Manjaro
 ```sh
-sudo pacman -S git pango ffmpeg mongodb nodejs npm imagemagick
+sudo pacman -S git pango ffmpeg nodejs npm imagemagick
 ```
 You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
 ***
 
-**2. Clone the repo and install the required Node modules.**
+**2. Set up the database.**
+
+esmBot supports two database systems: MongoDB and PostgreSQL. MongoDB is easier to set up, while PostgreSQL is better for larger environments.
+
+### MongoDB
+#### Debian/Ubuntu
+As is the case with Node.js, MongoDB seems to be very old in the Debian repos. Follow the guide [https://docs.mongodb.com/manual/administration/install-on-linux](here) to add the MongoDB repos and come back here once you're finished.
+```sh
+sudo apt-get install mongodb-org
+```
+
+#### Arch/Manjaro
+```sh
+sudo pacman -S mongodb
+```
+
+### PostgreSQL
+See [PostgreSQL](https://github.com/esmBot/esmBot/wiki/PostgreSQL).
+
+***
+
+**3. Clone the repo and install the required Node modules.**
 ```sh
 cd ~
 git clone https://github.com/esmBot/esmBot
@@ -57,7 +78,7 @@ npm install
 
 ***
 
-**3. (Optional) Set up Lavalink.**
+**4. (Optional) Set up Lavalink.**
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
 #### Docker
@@ -84,7 +105,7 @@ java -jar Lavalink.jar
 
 ***
 
-**4. Configure the bot.**
+**5. Configure the bot.**
 
 Configuration is done via environment variables which can be specified through a `.env` file. Make sure you copy/rename `.env.example`, however:
 ```sh
@@ -94,7 +115,7 @@ An overview of each of the variables in the `.env` file can be found [here](http
 
 ***
 
-**5. Run the bot.**
+**6. Run the bot.**
 
 Once everything else is set up, you can start the bot like so:
 ```sh
