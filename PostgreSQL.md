@@ -1,0 +1,46 @@
+Here are some instructions for setting up PostgreSQL for use with esmBot.
+
+**1. Install PostgreSQL.**
+#### Debian/Ubuntu
+```sh
+sudo apt-get install postgresql postgresql-client
+```
+
+#### Arch/Manjaro
+```sh
+sudo pacman -S postgresql
+```
+
+***
+
+**2. (Optional) Tune PostgreSQL.**
+
+[PGTune](https://pgtune.leopard.in.ua/) is a useful tool for generating configuration files for your PostgreSQL database . It is highly recommended that you generate a config using this tool as it can increase stability.
+
+***
+
+**3. Create the bot user and database.**
+
+When you install PostgreSQL, it'll create a new user on your system that acts as the "superuser" of the database. You'll need to run Postgres commands as this user; however, you can run a command as that user without switching to it by using `sudo`.
+
+First, you'll need to create a user that the bot can interact with as well as the database itself:
+```sh
+sudo su - postgres -c "createuser esmbot"
+sudo su - postgres -c "createdb esmbot"
+```
+Then, launch the PostgreSQL shell for the next few commands:
+```sh
+sudo -u postgres psql
+```
+Once you're inside the shell, you'll need to grant the user access to the database:
+```sql
+GRANT ALL PRIVILEGES ON DATABASE esmbot TO esmbot;
+```
+The database is now accessible by the bot, but it still doesn't know how to add/get data from it. To fix that, you'll need to add some tables:
+```sql
+\c esmbot
+CREATE TABLE guilds ( guild_id VARCHAR(30) NOT NULL, tags json NOT NULL, prefix VARCHAR(15) NOT NULL, disabled text ARRAY NOT NULL, tags_disabled boolean NOT NULL );
+CREATE TABLE counts ( command VARCHAR NOT NULL, count integer NOT NULL );
+\q
+```
+You're done!
