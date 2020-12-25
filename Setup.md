@@ -1,6 +1,8 @@
-Here are some instructions to get esmBot up and running from source. This guide assumes that you are using some sort of Linux distribution, such as Debian or Arch.
+Here are some instructions to get esmBot up and running from source. This guide assumes that you are using some sort of Linux distribution, such as Debian, Arch, or Alpine.
 
 **WINDOWS IS NOT AN OFFICIALLY SUPPORTED PLATFORM! IF YOU WANT TO RUN THE BOT ON WINDOWS, [USE WINDOWS SUBSYSTEM FOR LINUX](https://docs.microsoft.com/en-us/windows/wsl/install-win10)!**
+
+Alpine Linux is recommended due to its usage of [musl libc](https://musl.libc.org/), which seems to eliminate a memory bug related to Magick++ and memory allocation found on [glibc](https://www.gnu.org/software/libc/)-based distributions.
 
 If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
@@ -32,6 +34,12 @@ Finally, start the bot by running `docker-compose up -d`.
 
 ## Manual Setup
 **1. Install the required native dependencies.**
+#### Alpine
+```sh
+sudo apk add git msttcorefonts-installer python3 alpine-sdk ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
+```
+Due to the version of ImageMagick in the Alpine repos not containing some needed libraries, you will need to build it from source using the instructions [here](https://imagemagick.org/script/install-source.php).
+
 #### Debian/Ubuntu
 The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
@@ -52,6 +60,10 @@ You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packag
 esmBot supports two database systems: MongoDB and PostgreSQL. MongoDB is easier to set up, while PostgreSQL is better for larger environments.
 
 ### MongoDB
+#### Alpine
+```sh
+sudo apk add mongodb
+```
 #### Debian/Ubuntu
 As is the case with Node.js, MongoDB seems to be very old in the Debian repos. Follow the guide [https://docs.mongodb.com/manual/administration/install-on-linux](here) to add the MongoDB repos and come back here once you're finished.
 ```sh
