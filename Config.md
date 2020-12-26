@@ -3,7 +3,8 @@ esmBot uses environment variables for configuration. To make managing them easie
 Here's an overview of the environment variables required to run the bot:
 - `NODE_ENV`: Used for tuning the bot to different environments. If you don't know what to set it to, leave it as is.
 - `TOKEN`: Your bot's token. You can find this at https://discord.com/developers/applications under your application's Bot tab.
-- `MONGO`: The MongoDB connection string. The default value should be fine if you're running MongoDB on the same machine as the bot.
+- `DB_DRIVER`: The database driver you want to use. By default the `mongo` and `postgres` drivers are available, but this can be expanded by putting proper DB driver scripts into `utils/database/`.
+- `DB`: The database connection string.
 - `OWNER`: Your Discord user ID. This is used for granting yourself access to certain management commands.
 - `PREFIX`: The bot's default command prefix. Note that servers can set their own individual prefixes via the `prefix` command.
 
