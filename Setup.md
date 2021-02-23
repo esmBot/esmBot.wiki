@@ -57,26 +57,23 @@ You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packag
 
 **2. Set up the database.**
 
-esmBot supports two database systems: MongoDB and PostgreSQL. MongoDB is easier to set up, while PostgreSQL is better for larger environments.
+esmBot supports two database systems: MongoDB and PostgreSQL. **Note that MongoDB is no longer recommended for new installs due to its use of the controversial and non-free [SSPL license](https://mongodb.com/licensing/server-side-public-license) and removal from the [Debian](https://tracker.debian.org/news/1104058/removed-13418-2-from-unstable/), [Fedora](https://fedoraproject.org/wiki/Changes/MongoDB_Removal), [Arch](https://lists.archlinux.org/pipermail/arch-dev-public/2019-January/029430.html), and [Alpine](https://lists.alpinelinux.org/~alpine/aports/%3C20190306205813.12658-1-sir%40cmpwn.com%3E) repos.**
+
+### PostgreSQL
+See [PostgreSQL](https://github.com/esmBot/esmBot/wiki/PostgreSQL).
 
 ### MongoDB
 #### Alpine
-```sh
-sudo apk add mongodb
-```
+You will need to build from source with the instructions [here](https://github.com/mongodb/mongo/blob/master/docs/building.md). Note that this can take a long time (6.5 hours on an Intel Core i7!) and storage, especially on lower end hardware.
+
 #### Debian/Ubuntu
-As is the case with Node.js, MongoDB seems to be very old in the Debian repos. Follow the guide [https://docs.mongodb.com/manual/administration/install-on-linux](here) to add the MongoDB repos and come back here once you're finished.
+Follow the guide [here](https://docs.mongodb.com/manual/administration/install-on-linux) to add the MongoDB repos and come back here once you're finished.
 ```sh
 sudo apt-get install mongodb-org
 ```
 
 #### Arch/Manjaro
-```sh
-sudo pacman -S mongodb
-```
-
-### PostgreSQL
-See [PostgreSQL](https://github.com/esmBot/esmBot/wiki/PostgreSQL).
+Install `mongodb` (large, may take hours to build) or `mongodb-bin` from the AUR.
 
 ***
 
