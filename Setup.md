@@ -73,7 +73,7 @@ sudo apt-get install mongodb-org
 ```
 
 #### Arch/Manjaro
-Install `mongodb` (large, may take hours to build) or `mongodb-bin` from the AUR.
+Install [`mongodb`](https://aur.archlinux.org/packages/mongodb/) (large, may take hours to build) or [`mongodb-bin`](https://aur.archlinux.org/packages/mongodb-bin/) from the AUR.
 
 ***
 
