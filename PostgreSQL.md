@@ -37,6 +37,10 @@ Then, launch the PostgreSQL shell for the next few commands:
 ```sh
 sudo -u postgres psql
 ```
+If you want to give the user a password, you can do so like this:
+```sql
+ALTER USER esmbot WITH PASSWORD 'new_password';
+```
 Once you're inside the shell, you'll need to grant the user access to the database:
 ```sql
 GRANT ALL PRIVILEGES ON DATABASE esmbot TO esmbot;
