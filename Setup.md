@@ -17,7 +17,7 @@ cd esmBot
 ```
 Modify the `.env` file as described in step 5 of the manual setup. Make sure to change the `DB` option to this, however:
 ```
-DB=mongodb://mongo:27017/esmBot
+DB=postgresql://esmbot:verycoolpass100@postgres:5432/esmbot
 ```
 You should then modify the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
 ```json
