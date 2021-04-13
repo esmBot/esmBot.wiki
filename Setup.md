@@ -23,7 +23,7 @@ You should then modify the `servers.json` file to change the IP addresses of the
 ```json
 {
   "lava": [
-    { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass" }
+    { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass", "local": true }
   ],
   "image": [
     "api"
