@@ -10,7 +10,6 @@ Here's an overview of the environment variables required to run the bot:
 
 Here's an overview of the variables that are not necessarily required for the bot to run, but can greatly enhance its functionality:
 - `PROCESSING_EMOJI`: A Discord emoji string to use in image processing messages
-- `CAT`: An API token from [The Cat API](https://thecatapi.com/). Used for the `cat` command.
 - `MASHAPE`: An API token from [RapidAPI](https://rapidapi.com/hargrimm/api/wikihow). Used for the `wikihow` command.
 - `GOOGLE`: An API token from Google's [developer console](https://console.developers.google.com/). Used for the `youtube` command.
 - `DBL`: An API token from [Top.gg](https://top.gg/). Unnecessary for most users since Top.gg tends to ban forks of bots like esmBot from their list.
