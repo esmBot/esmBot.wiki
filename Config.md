@@ -16,5 +16,6 @@ Here's an overview of the variables that are not necessarily required for the bo
 - `OUTPUT`: A directory to output the help documentation in Markdown format to. It's recommended to set this to a directory being served by a web server.
 - `TEMPDIR`: A directory that will store generated images larger than 8MB. It's recommended to set this to a directory being served by a web server.
 - `TMP_DOMAIN`: The root domain/directory that the images larger than 8MB are stored at. Example: `https://projectlounge.pw/tmp`
+- `METRICS`: The HTTP port to serve [Prometheus](https://prometheus.io/)-compatible metrics on.
 - `PMTWO`: Set this to true if you are using [PM2](https://pm2.keymetrics.io/) as a process manager with the bot to enable some helper utilities.
 - `API`: Set this to true if you plan on using the image API. Images will be requested from the URLs specified in the `image` block of `servers.json`.
