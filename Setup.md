@@ -7,7 +7,8 @@ Alpine Linux is recommended due to its usage of [musl libc](https://musl.libc.or
 If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
 ## Docker
-You can run the bot as well as its dependencies as a series of Docker containers. To start, install Docker on your system via the instructions here: https://docs.docker.com/engine/install/#server
+You can run the bot as well as its dependencies as a series of Docker containers. However, the manual setup is still recommended if you want more control over the bot.  
+To start, install Docker on your system via the instructions here: https://docs.docker.com/engine/install/#server
 
 Once you've installed Docker, you should clone the esmBot repo:
 ```sh
@@ -19,11 +20,14 @@ Modify the `.env` file as described in step 5 of the manual setup. Make sure to 
 ```
 DB=postgresql://esmbot:verycoolpass100@postgres:5432/esmbot
 ```
-You should then modify the `lava` block of the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
+You should then modify the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
 ```json
 {
   "lava": [
     { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass", "local": true }
+  ],
+  "image": [
+    "api"
   ]
 }
 ```
