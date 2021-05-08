@@ -19,14 +19,11 @@ Modify the `.env` file as described in step 5 of the manual setup. Make sure to 
 ```
 DB=postgresql://esmbot:verycoolpass100@postgres:5432/esmbot
 ```
-You should then modify the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
+You should then modify the `lava` block of the `servers.json` file to change the IP addresses of the servers to match the Docker containers. Example:
 ```json
 {
   "lava": [
     { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass", "local": true }
-  ],
-  "image": [
-    "api"
   ]
 }
 ```
