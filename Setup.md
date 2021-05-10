@@ -34,6 +34,8 @@ You should then modify the `servers.json` file to change the IP addresses of the
 Finally, start the bot by running `docker-compose up -d`.
 
 ## Manual Setup
+esmBot requires Node.js v15 or above.
+
 **1. Install the required native dependencies.**
 #### Alpine
 ```sh
