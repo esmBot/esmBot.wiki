@@ -36,9 +36,7 @@ You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packag
 
 **2. Set up the database.**
 
-esmBot uses the PostgreSQL database.
-
-See [PostgreSQL](https://github.com/esmBot/esmBot/wiki/PostgreSQL).
+esmBot uses the PostgreSQL database. See [PostgreSQL](https://github.com/esmBot/esmBot/wiki/PostgreSQL) for instructions to set up the database and come back here when you're finished.
 
 ***
 
