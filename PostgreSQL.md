@@ -53,3 +53,12 @@ CREATE TABLE counts ( command VARCHAR NOT NULL, count integer NOT NULL );
 \q
 ```
 You're done!
+
+### Troubleshooting
+If you get an error like `error: permission denied for table counts` when attempting to run the bot, try running these commands in the PostgreSQL shell:
+```sql
+\c esmbot
+GRANT ALL PRIVILEGES ON guilds TO esmbot;
+GRANT ALL PRIVILEGES ON counts TO esmbot;
+\q
+```
