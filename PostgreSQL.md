@@ -20,7 +20,7 @@ sudo pacman -S postgresql
 
 **2. (Optional) Tune PostgreSQL.**
 
-[PGTune](https://pgtune.leopard.in.ua/) is a useful tool for generating configuration files for your PostgreSQL database . It is highly recommended that you generate a config using this tool as it can increase stability.
+[PGTune](https://pgtune.leopard.in.ua/) is a useful tool for generating configuration files for your PostgreSQL database. It is highly recommended that you generate a config using this tool as it can increase stability.
 
 ***
 
