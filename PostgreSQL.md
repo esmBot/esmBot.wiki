@@ -61,5 +61,6 @@ If you get an error like `error: permission denied for table counts` when attemp
 \c esmbot
 GRANT ALL PRIVILEGES ON guilds TO esmbot;
 GRANT ALL PRIVILEGES ON counts TO esmbot;
+GRANT ALL PRIVILEGES ON tags TO esmbot;
 \q
 ```
