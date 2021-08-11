@@ -48,8 +48,9 @@ GRANT ALL PRIVILEGES ON DATABASE esmbot TO esmbot;
 The database is now accessible by the bot, but it still doesn't know how to add/get data from it. To fix that, you'll need to add some tables:
 ```sql
 \c esmbot
-CREATE TABLE guilds ( guild_id VARCHAR(30) NOT NULL PRIMARY KEY, tags json NOT NULL, prefix VARCHAR(15) NOT NULL, disabled text ARRAY NOT NULL, tags_disabled boolean NOT NULL );
+CREATE TABLE guilds ( guild_id VARCHAR(30) NOT NULL PRIMARY KEY, prefix VARCHAR(15) NOT NULL, disabled text ARRAY NOT NULL, tags_disabled boolean NOT NULL );
 CREATE TABLE counts ( command VARCHAR NOT NULL UNIQUE, count integer NOT NULL );
+CREATE TABLE tags ( guild_id VARCHAR(30) NOT NULL, name text NOT NULL, content text NOT NULL, author VARCHAR(30) NOT NULL, UNIQUE(guild_id, name) );
 \q
 ```
 You're done!
