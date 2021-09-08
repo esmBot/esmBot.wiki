@@ -2,8 +2,6 @@ Here are some instructions to get esmBot up and running from source. This guide 
 
 **WINDOWS IS NOT AN OFFICIALLY SUPPORTED PLATFORM! IF YOU WANT TO RUN THE BOT ON WINDOWS, [USE WINDOWS SUBSYSTEM FOR LINUX](https://docs.microsoft.com/en-us/windows/wsl/install-win10)!**
 
-~~Alpine Linux is recommended due to its usage of [musl libc](https://musl.libc.org/), which seems to eliminate a bug related to Magick++ and memory allocation found on [glibc](https://www.gnu.org/software/libc/)-based distributions.~~ **New findings have revealed that this issue also occurs on musl. Please use a glibc-based distribution like Debian instead. See [#116](https://github.com/esmBot/esmBot/issues/116).**
-
 If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
 ## Docker
