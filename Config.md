@@ -10,12 +10,10 @@ Here's an overview of the environment variables required to run the bot:
 Here's an overview of the variables that are not necessarily required for the bot to run, but can greatly enhance its functionality:
 - `PROCESSING_EMOJI`: A default Discord emoji string to use in image processing messages. More emojis can be set in `messages.json`.
 - `MASHAPE`: An API token from [RapidAPI](https://rapidapi.com/hargrimm/api/wikihow). Used for the `wikihow` command.
-- `GOOGLE`: An API token from Google's [developer console](https://console.developers.google.com/). Used for the `youtube` command.
 - `DBL`: An API token from [Top.gg](https://top.gg/). Unnecessary for most users since Top.gg tends to ban forks of bots like esmBot from their list.
 - `TENOR`: An API token from [Tenor](https://tenor.com/gifapi). This is not required for using GIFs from Tenor; however, it can greatly reduce resource usage from converting said GIFs.
 - `OUTPUT`: A directory to output the help documentation in Markdown format to. It's recommended to set this to a directory being served by a web server.
 - `TEMPDIR`: A directory that will store generated images larger than 8MB. It's recommended to set this to a directory being served by a web server.
 - `TMP_DOMAIN`: The root domain/directory that the images larger than 8MB are stored at. Example: `https://projectlounge.pw/tmp`
 - `METRICS`: The HTTP port to serve [Prometheus](https://prometheus.io/)-compatible metrics on.
-- `PMTWO`: Set this to true if you are using [PM2](https://pm2.keymetrics.io/) as a process manager with the bot to enable some helper utilities.
 - `API`: Set this to true if you plan on using the image API. Images will be requested from the URLs specified in the `image` block of `servers.json`.
