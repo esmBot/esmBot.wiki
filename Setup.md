@@ -4,10 +4,7 @@ Here are some instructions to get esmBot up and running from source. This guide 
 
 If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
-## Docker
-Moved to [Docker](https://github.com/esmBot/esmBot/wiki/Docker).
-
-## Manual Setup
+## Setup
 esmBot requires Node.js v15 or above.
 
 **1. Install the required native dependencies.**
