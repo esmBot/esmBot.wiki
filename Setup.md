@@ -53,7 +53,7 @@ Lavalink is the audio server used by esmBot for soundboard commands and music pl
 
 Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install OpenJDK 13:
 ```sh
-sdk install java 13
+sdk install java 11
 ```
 
 Initial setup is like this:
@@ -67,7 +67,7 @@ ln -s ~/esmBot/assets assets
 ```
 To run Lavalink, you can use this command:
 ```sh
-java -jar Lavalink.jar
+java -Djdk.tls.client.protocols=TLSv1.2 -jar Lavalink.jar
 ```
 
 ***
