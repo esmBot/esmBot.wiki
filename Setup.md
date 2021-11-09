@@ -19,7 +19,7 @@ The versions of Node.js available in most Debian-based distros tend to be very o
 ```sh
 sudo apt-get install git build-essential ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev
 ```
-You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php).
+You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php). Alternatively, you can use [IMEI](https://github.com/SoftCreatR/imei#readme) to install ImageMagick.
 
 #### Arch/Manjaro
 ```sh
@@ -50,13 +50,11 @@ npm install
 **4. (Optional) Set up Lavalink.**
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
-#### Docker
-You can use the included script with esmBot to run Lavalink inside a Docker container.
+
+Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install OpenJDK 13:
 ```sh
-npm run docker:run-lava
+sdk install java 13
 ```
-#### Manual
-Lavalink requires a Java virtual machine to run. You can follow the guide [here](https://adoptopenjdk.net/installation.html#linux-pkg) to install a prebuilt version of OpenJDK.
 
 Initial setup is like this:
 ```sh
