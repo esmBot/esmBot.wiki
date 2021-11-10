@@ -51,7 +51,7 @@ npm install
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
 
-Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install OpenJDK 13:
+Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install OpenJDK 11:
 ```sh
 sdk install java 11
 ```
