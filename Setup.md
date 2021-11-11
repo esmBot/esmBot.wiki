@@ -1,4 +1,4 @@
-Here are some instructions to get esmBot up and running from source. This guide assumes that you are using some sort of Linux distribution, such as Debian, Arch, or Alpine.
+Here are some instructions to get esmBot up and running from source. This guide assumes that you are using some sort of Linux distribution, such as Ubuntu, Arch, or Alpine.
 
 **WINDOWS IS NOT AN OFFICIALLY SUPPORTED PLATFORM! IF YOU WANT TO RUN THE BOT ON WINDOWS, [USE WINDOWS SUBSYSTEM FOR LINUX](https://docs.microsoft.com/en-us/windows/wsl/install-win10)!**
 
