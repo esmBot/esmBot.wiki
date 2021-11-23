@@ -40,7 +40,7 @@ If you would like to use the PostgreSQL database, view the setup instructions [h
 **3. Clone the repo and install the required Node modules.**
 ```sh
 cd ~
-git clone https://github.com/esmBot/esmBot
+git clone --recurse-submodules https://github.com/esmBot/esmBot
 cd esmBot
 npm install
 ```
