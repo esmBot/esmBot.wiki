@@ -15,6 +15,7 @@ esmBot requires Node.js v15 or above.
 
 #### 1. Install the required native dependencies.
 **Debian/Ubuntu**
+
 The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
 sudo apt-get install git build-essential ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev
