@@ -8,7 +8,7 @@ Here's an overview of the environment variables required to run the bot:
 - `PREFIX`: The bot's default command prefix. Note that servers can set their own individual prefixes via the `prefix` command.
 
 Here's an overview of the variables that are not necessarily required for the bot to run, but can greatly enhance its functionality:
-- `PROCESSING_EMOJI`: A default Discord emoji string to use in image processing messages. More emojis can be set in `messages.json`.
+- `STAYVC`: Set this to true if you want the bot to stay in voice chat after playing music/a sound effect. You can make it leave by using the stop command.
 - `MASHAPE`: An API token from [RapidAPI](https://rapidapi.com/hargrimm/api/wikihow). Used for the `wikihow` command.
 - `DBL`: An API token from [Top.gg](https://top.gg/). Unnecessary for most users since Top.gg tends to ban forks of bots like esmBot from their list.
 - `TENOR`: An API token from [Tenor](https://tenor.com/gifapi). This is not required for using GIFs from Tenor; however, it can greatly reduce resource usage from converting said GIFs.
