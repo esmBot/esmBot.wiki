@@ -2,10 +2,11 @@ Here are some instructions to get esmBot up and running from source.
 
 Recommended system requirements:
 - 64-bit CPU/operating system
+- Quad-core CPU or better
 - 2GB or more of RAM
-- Linux-based operating system or virtual machine/container (Debian/Ubuntu, Arch, Alpine)
+- Linux-based operating system or virtual machine (Debian/Ubuntu, Arch, Alpine)
 
-If you want to run the bot on Windows, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is recommended. This guide is somewhat Linux-centric, so you're mostly on your own if you decide not to use WSL.
+If you want to run the bot on Windows, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is recommended. This guide is somewhat Linux-centric, so for now you're mostly on your own if you decide not to use WSL.
 
 If you have any further questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
@@ -93,8 +94,17 @@ Once everything else is set up, you can start the bot like so:
 ```sh
 npm start
 ```
-If the bot starts successfully, you're done!
+If the bot starts successfully, you're done! You can invite the bot to your server by generating an invite link [here](https://discordapi.com/permissions.html#3533888).
 
 ***
 
-If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
+If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `npm install`.
+
+## Troubleshooting
+#### The fonts for some commands (e.g. caption) look incorrect
+Some of the necessary fonts are bundled in the assets folder, you can install them on the system by running `sudo cp assets/*.ttf assets/*.otf /usr/local/share/fonts && fc-cache -fv`.
+
+#### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
+If you're on Debian or Ubuntu, you can try installing ImageMagick using [IMEI](https://github.com/SoftCreatR/imei#readme).
+
+If you have any further questions regarding self-hosting, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
