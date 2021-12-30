@@ -13,21 +13,21 @@ If you have any further questions regarding setup, feel free to ask in the #self
 ## Setup
 esmBot requires Node.js v15 or above.
 
-**1. Install the required native dependencies.**
-#### Debian/Ubuntu
+#### 1. Install the required native dependencies.
+**Debian/Ubuntu**
 The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
 sudo apt-get install git build-essential ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev
 ```
 You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php). Alternatively, you can use [IMEI](https://github.com/SoftCreatR/imei#readme) to install ImageMagick.
 
-#### Alpine
+**Alpine**
 ```sh
 sudo apk add git msttcorefonts-installer python3 alpine-sdk ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
 ```
 Due to the version of ImageMagick in the Alpine repos not containing some needed libraries, you will need to build it from source using the instructions [here](https://imagemagick.org/script/install-source.php).
 
-#### Arch/Manjaro
+**Arch/Manjaro**
 ```sh
 sudo pacman -S git pango ffmpeg nodejs npm imagemagick
 ```
@@ -35,7 +35,7 @@ You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packag
 
 ***
 
-**2. Set up the database.**
+#### 2. Set up the database.
 
 esmBot officially supports two database systems: SQLite and PostgreSQL. While SQLite is smaller and requires no initial setup, PostgreSQL has better performance (especially in large environments).
 
@@ -43,7 +43,7 @@ If you would like to use the PostgreSQL database, view the setup instructions [h
 
 ***
 
-**3. Clone the repo and install the required Node modules.**
+#### 3. Clone the repo and install the required Node modules.
 ```sh
 cd ~
 git clone --recurse-submodules https://github.com/esmBot/esmBot
@@ -53,7 +53,7 @@ npm install
 
 ***
 
-**4. (Optional) Set up Lavalink.**
+#### 4. (Optional) Set up Lavalink.
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
 
@@ -78,7 +78,7 @@ java -Djdk.tls.client.protocols=TLSv1.2 -jar Lavalink.jar
 
 ***
 
-**5. Configure the bot.**
+#### 5. Configure the bot.
 
 Configuration is done via environment variables which can be specified through a `.env` file. Make sure you copy/rename `.env.example`, however:
 ```sh
@@ -88,7 +88,7 @@ An overview of each of the variables in the `.env` file can be found [here](http
 
 ***
 
-**6. Run the bot.**
+#### 6. Run the bot.
 
 Once everything else is set up, you can start the bot like so:
 ```sh
