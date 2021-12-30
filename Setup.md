@@ -1,25 +1,30 @@
-Here are some instructions to get esmBot up and running from source. This guide assumes that you are using some sort of Linux distribution, such as Ubuntu, Arch, or Alpine.
+Here are some instructions to get esmBot up and running from source.
 
-**WINDOWS IS NOT AN OFFICIALLY SUPPORTED PLATFORM! IF YOU WANT TO RUN THE BOT ON WINDOWS, [USE WINDOWS SUBSYSTEM FOR LINUX](https://docs.microsoft.com/en-us/windows/wsl/install-win10)!**
+Recommended system requirements:
+- 64-bit CPU/operating system
+- 2GB or more of RAM
+- Linux-based operating system or virtual machine/container (Debian/Ubuntu, Arch, Alpine)
 
-If you have any questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
+If you want to run the bot on Windows, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is recommended. This guide is somewhat Linux-centric, so you're mostly on your own if you decide not to use WSL.
+
+If you have any further questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
 ## Setup
 esmBot requires Node.js v15 or above.
 
 **1. Install the required native dependencies.**
-#### Alpine
-```sh
-sudo apk add git msttcorefonts-installer python3 alpine-sdk ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
-```
-Due to the version of ImageMagick in the Alpine repos not containing some needed libraries, you will need to build it from source using the instructions [here](https://imagemagick.org/script/install-source.php).
-
 #### Debian/Ubuntu
 The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
 sudo apt-get install git build-essential ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev
 ```
 You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php). Alternatively, you can use [IMEI](https://github.com/SoftCreatR/imei#readme) to install ImageMagick.
+
+#### Alpine
+```sh
+sudo apk add git msttcorefonts-installer python3 alpine-sdk ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
+```
+Due to the version of ImageMagick in the Alpine repos not containing some needed libraries, you will need to build it from source using the instructions [here](https://imagemagick.org/script/install-source.php).
 
 #### Arch/Manjaro
 ```sh
