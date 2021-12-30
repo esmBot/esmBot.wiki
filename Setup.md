@@ -107,4 +107,7 @@ Some of the necessary fonts are bundled in the assets folder, you can install th
 #### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
 If you're on Debian or Ubuntu, you can try installing ImageMagick using [IMEI](https://github.com/SoftCreatR/imei#readme).
 
+#### Sound/music commands do nothing
+Make sure Lavalink is running and started up completely. The bot skips loading sound commands if Lavalink is not present, so make sure it's running when the bot starts as well.
+
 If you have any further questions regarding self-hosting, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
