@@ -104,6 +104,11 @@ If you wish to update the bot to the latest version/commit at any time, just run
 #### The fonts for some commands (e.g. caption) look incorrect
 Some of the necessary fonts are bundled in the assets folder, you can install them on the system by running `sudo cp assets/*.ttf assets/*.otf /usr/local/share/fonts && fc-cache -fv`.
 
+#### Emojis are missing in some commands
+Your system doesn't have an emoji font installed. You can Google's emoji set with `sudo apt-get install fonts-noto-color-emoji` on Debian/Ubuntu systems, `sudo apk add font-noto-emoji` on Alpine, and `sudo pacman -S noto-fonts-emoji` on Arch/Manjaro.
+
+If you want to use the same set that Discord uses (Twemoji) then it's slightly more difficult. Go to https://koji.fedoraproject.org/koji/packageinfo?packageID=26306 and choose the latest build, then download the `noarch` RPM file. You'll then have to extract this file; most graphical tools (e.g. 7-Zip, Ark, The Unarchiver) should be able to extract this just fine, but on the command line you'll have to use the `rpm2cpio` tool. The font file should be inside the archive at `usr/share/fonts/Twemoji/Twemoji.ttf`; copy this to `/usr/share/fonts/Twemoji.ttf` (note the / at the beginning). After this, run `fc-cache -fv` and you should be good to go!
+
 #### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
 If you're on Debian or Ubuntu, you can try installing ImageMagick using [IMEI](https://github.com/SoftCreatR/imei#readme).
 
