@@ -101,6 +101,9 @@ If the bot starts successfully, you're done! You can invite the bot to your serv
 If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `npm install`.
 
 ## Troubleshooting
+#### Gifs from Tenor result in a "no decode delegate for this image format" error
+Tenor GIFs are actually stored as MP4s, which ImageMagick can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
+
 #### The fonts for some commands (e.g. caption) look incorrect
 Some of the necessary fonts are bundled in the assets folder, you can install them on the system by running `sudo cp assets/*.ttf assets/*.otf /usr/local/share/fonts && fc-cache -fv`.
 
