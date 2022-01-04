@@ -101,6 +101,9 @@ If the bot starts successfully, you're done! You can invite the bot to your serv
 If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `npm install`.
 
 ## Troubleshooting
+#### I get an unexpected token error upon launching the bot
+Your Node.js version is most likely out of date, on Debian/Ubuntu [use the Nodesource repos](https://github.com/nodesource/distributions#installation-instructions) and on other distributions [use nvm](https://github.com/nvm-sh/nvm).
+
 #### Gifs from Tenor result in a "no decode delegate for this image format" error
 Tenor GIFs are actually stored as MP4s, which ImageMagick can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
 
