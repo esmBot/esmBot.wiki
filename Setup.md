@@ -123,6 +123,8 @@ If the bot starts successfully, you're done! You can invite the bot to your serv
 
 If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `npm install`.
 
+***
+
 ## Troubleshooting
 #### I get an unexpected token error upon launching the bot
 Your Node.js version is most likely out of date, on Debian/Ubuntu [use the Nodesource repos](https://github.com/nodesource/distributions#installation-instructions) and on other distributions [use nvm](https://github.com/nvm-sh/nvm).
@@ -143,5 +145,7 @@ If you're on Debian or Ubuntu, you can try installing ImageMagick using [IMEI](h
 
 #### Sound/music commands do nothing
 Make sure Lavalink is running and started up completely. The bot skips loading sound commands if Lavalink is not present, so make sure it's running when the bot starts as well.
+
+***
 
 If you have any further questions regarding self-hosting, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
