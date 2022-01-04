@@ -11,31 +11,54 @@ If you want to run the bot on Windows, [Windows Subsystem for Linux](https://doc
 If you have any further questions regarding setup, feel free to ask in the #self-hosting channel on the [esmBot Support server](https://projectlounge.pw/support).
 
 ## Setup
-esmBot requires Node.js v15 or above.
-
 #### 1. Install the required native dependencies.
 **Debian/Ubuntu**  
-The versions of Node.js available in most Debian-based distros tend to be very old, so you will most likely need to add the Nodesource repo using the instructions [here](https://github.com/nodesource/distributions#installation-instructions). After you've done that, run the command below:
 ```sh
-sudo apt-get install git build-essential cmake ffmpeg nodejs ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev
+sudo apt-get install git build-essential cmake ffmpeg ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev
 ```
 You will also need to build ImageMagick from source using the instructions [here](https://imagemagick.org/script/install-source.php). Alternatively, you can use [IMEI](https://github.com/SoftCreatR/imei#readme) to install ImageMagick.
 
 **Alpine**
 ```sh
-sudo apk add git msttcorefonts-installer python3 alpine-sdk cmake ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
+doas apk add git msttcorefonts-installer python3 alpine-sdk cmake ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig
 ```
 Due to the version of ImageMagick in the Alpine repos not containing some needed libraries, you will need to build it from source using the instructions [here](https://imagemagick.org/script/install-source.php).
 
 **Arch/Manjaro**
 ```sh
-sudo pacman -S git cmake pango ffmpeg nodejs npm imagemagick
+sudo pacman -S git cmake pango ffmpeg npm imagemagick
 ```
 You might also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
 ***
 
-#### 2. Set up the database.
+#### 2. Install Node.js.
+
+Node.js is the runtime that esmBot is built on top of. The bot requires version 15 or above to run.
+
+**Debian/Ubuntu**  
+You'll need a more recent version than what's provided in most Debian/Ubuntu-based distros. You can add a repository that contains a supported version by running this command:
+```sh
+curl -fsSL https://deb.nodesource.com/setup_16.x | bash -
+```
+After that, you can install Node.js and NPM with this command:
+```sh
+sudo apt-get install nodejs
+```
+
+**Alpine**
+```sh
+doas apk add nodejs
+```
+
+**Arch/Manjaro**
+```sh
+sudo pacman -S nodejs
+```
+
+***
+
+#### 3. Set up the database.
 
 esmBot officially supports two database systems: SQLite and PostgreSQL. While SQLite is smaller and requires no initial setup, PostgreSQL has better performance (especially in large environments).
 
@@ -43,7 +66,7 @@ If you would like to use the PostgreSQL database, view the setup instructions [h
 
 ***
 
-#### 3. Clone the repo and install the required Node modules.
+#### 4. Clone the repo and install the required Node modules.
 ```sh
 cd ~
 git clone --recurse-submodules https://github.com/esmBot/esmBot
@@ -53,7 +76,7 @@ npm install
 
 ***
 
-#### 4. (Optional) Set up Lavalink.
+#### 5. (Optional) Set up Lavalink.
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
 
@@ -78,7 +101,7 @@ java -Djdk.tls.client.protocols=TLSv1.2 -jar Lavalink.jar
 
 ***
 
-#### 5. Configure the bot.
+#### 6. Configure the bot.
 
 Configuration is done via environment variables which can be specified through a `.env` file. Make sure you copy/rename `.env.example`, however:
 ```sh
@@ -88,7 +111,7 @@ An overview of each of the variables in the `.env` file can be found [here](http
 
 ***
 
-#### 6. Run the bot.
+#### 7. Run the bot.
 
 Once everything else is set up, you can start the bot like so:
 ```sh
