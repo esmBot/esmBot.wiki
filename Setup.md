@@ -26,7 +26,7 @@ doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg
 ```sh
 sudo pacman -S git cmake pango ffmpeg npm imagemagick sqlite3 libltdl noto-fonts-emoji
 ```
-You'll also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
+Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
 ***
 
@@ -62,7 +62,7 @@ Node.js is the runtime that esmBot is built on top of. The bot requires version 
 **Debian/Ubuntu**  
 You'll need a more recent version than what's provided in most Debian/Ubuntu-based distros. You can add a repository that contains a supported version by running this command:
 ```sh
-curl -fsSL https://deb.nodesource.com/setup_16.x | bash -
+curl -fsSL https://deb.nodesource.com/setup_16.x | sudo bash -
 ```
 After that, you can install Node.js and NPM with this command:
 ```sh
