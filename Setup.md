@@ -14,7 +14,7 @@ If you have any further questions regarding setup, feel free to ask in the #self
 #### 1. Install the required native dependencies.
 **Debian/Ubuntu**  
 ```sh
-sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev libltdl-dev fonts-noto-color-emoji
+sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0 libpango1.0-dev libxml2 libxml2-dev libltdl-dev liblqr-dev fonts-noto-color-emoji
 ```
 
 **Alpine**
