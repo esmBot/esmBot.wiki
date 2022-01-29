@@ -110,9 +110,9 @@ fc-cache -fv
 
 Lavalink is the audio server used by esmBot for soundboard commands and music playback. If you do not plan on using these features, you can safely skip this step.
 
-Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install OpenJDK 11:
+Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install Eclipse Temurin, a popular Java distribution:
 ```sh
-sdk install java 11
+sdk install java 11.0.14-tem
 ```
 
 Initial setup is like this:
