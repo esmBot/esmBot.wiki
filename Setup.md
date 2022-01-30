@@ -178,7 +178,7 @@ If you wish to update the bot to the latest version/commit at any time, just run
 The native image functions haven't been built. Run `npm run build` to build them.
 
 ### Error: connect ECONNREFUSED 127.0.0.1:5432
-PostgreSQL isn't running, you should be able to start it with `sudo systemctl start postgresql`.
+PostgreSQL isn't running, you should be able to start it with `sudo systemctl start postgresql`. If you don't intend to use PostgreSQL, you should take another look at your `DB` variable in the .env file.
 
 ### Gifs from Tenor result in a "no decode delegate for this image format" error
 Tenor GIFs are actually stored as MP4s, which ImageMagick can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
