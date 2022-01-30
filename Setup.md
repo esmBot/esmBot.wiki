@@ -174,24 +174,24 @@ If you wish to update the bot to the latest version/commit at any time, just run
 ***
 
 ## Troubleshooting
-#### I get an unexpected token error upon launching the bot
-Your Node.js version is most likely out of date, on Debian/Ubuntu [use the Nodesource repos](https://github.com/nodesource/distributions#installation-instructions) and on other distributions [use nvm](https://github.com/nvm-sh/nvm).
+### Error: Cannot find module './build/Release/image.node'
+The native image functions haven't been built. Run `npm run build` to build them.
 
-#### Error: connect ECONNREFUSED 127.0.0.1:5432
+### Error: connect ECONNREFUSED 127.0.0.1:5432
 PostgreSQL isn't running, you should be able to start it with `sudo systemctl start postgresql`.
 
-#### Gifs from Tenor result in a "no decode delegate for this image format" error
+### Gifs from Tenor result in a "no decode delegate for this image format" error
 Tenor GIFs are actually stored as MP4s, which ImageMagick can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
 
-#### Emojis are missing in some commands
+### Emojis are missing in some commands
 Your system doesn't have an emoji font installed. You can Google's emoji set with `sudo apt-get install fonts-noto-color-emoji` on Debian/Ubuntu systems, `doas apk add font-noto-emoji` on Alpine, and `sudo pacman -S noto-fonts-emoji` on Arch/Manjaro.
 
 If you want to use the same set that Discord uses (Twemoji) then it's slightly more difficult. Go to https://koji.fedoraproject.org/koji/packageinfo?packageID=26306 and choose the latest build, then download the `noarch` RPM file. You'll then have to extract this file; most graphical tools (e.g. 7-Zip, Ark, The Unarchiver) should be able to extract this just fine, but on the command line you'll have to use the `rpm2cpio` tool. The font file should be inside the archive at `usr/share/fonts/Twemoji/Twemoji.ttf`; copy this to `/usr/share/fonts/Twemoji.ttf` (note the / at the beginning). After this, run `fc-cache -fv` and you should be good to go!
 
-#### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
+### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
 If you're on Debian or Ubuntu, you can try compiling ImageMagick using the `--with-modules` flag or installing it using [IMEI](https://github.com/SoftCreatR/imei#readme).
 
-#### Sound/music commands do nothing
+### Sound/music commands do nothing
 Make sure Lavalink is running and started up completely. The bot skips loading sound commands if Lavalink is not present, so make sure it's running when the bot starts as well.
 
 ***
