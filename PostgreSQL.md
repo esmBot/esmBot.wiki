@@ -45,13 +45,9 @@ Once you're inside the shell, you'll need to make sure the bot owns the database
 ```sql
 ALTER DATABASE esmbot OWNER TO esmbot;
 ```
-The database is now accessible by the bot, but it still doesn't know how to add/get data from it. To fix that, you'll need to add some tables:
-```sql
-\c esmbot
-CREATE TABLE guilds ( guild_id VARCHAR(30) NOT NULL PRIMARY KEY, prefix VARCHAR(15) NOT NULL, disabled text ARRAY NOT NULL, disabled_commands text ARRAY NOT NULL );
-CREATE TABLE counts ( command VARCHAR NOT NULL UNIQUE, count integer NOT NULL );
-CREATE TABLE tags ( guild_id VARCHAR(30) NOT NULL, name text NOT NULL, content text NOT NULL, author VARCHAR(30) NOT NULL, UNIQUE(guild_id, name) );
-\q
+The database is now accessible by the bot, but it still doesn't know how to add/get data from it. To fix that, you'll need to add some tables. Luckily, the bot comes with a script to automate this:
+```sh
+POSTGRES_USER=esmbot POSTGRES_DB=esmbot utils/psqlinit.sh
 ```
 You're done!
 
