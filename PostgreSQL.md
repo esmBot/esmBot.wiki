@@ -41,9 +41,9 @@ If you want to give the user a password, you can do so like this:
 ```sql
 ALTER USER esmbot WITH PASSWORD 'new_password';
 ```
-Once you're inside the shell, you'll need to grant the user access to the database:
+Once you're inside the shell, you'll need to make sure the bot owns the database and has permissions:
 ```sql
-GRANT ALL PRIVILEGES ON DATABASE esmbot TO esmbot;
+ALTER DATABASE esmbot OWNER TO esmbot;
 ```
 The database is now accessible by the bot, but it still doesn't know how to add/get data from it. To fix that, you'll need to add some tables:
 ```sql
