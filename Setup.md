@@ -32,7 +32,7 @@ Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.arc
 
 #### 2. Build ImageMagick.
 
-ImageMagick is the core of esmBot's image processing commands. Unfortunately, however, most distributions include versions that are unsuitable for usage with esmBot, so we'll have to compile it ourselves.
+ImageMagick is the core of esmBot's image processing commands. Unfortunately, however, most distributions include versions that are unsuitable for usage with esmBot, so we'll have to compile it ourselves. (If you're on Arch/Manjaro, you can skip this step, as its ImageMagick build contains the necessary features.)
 
 Start by downloading the source and going into it:
 ```sh
