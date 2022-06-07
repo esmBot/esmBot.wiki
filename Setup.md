@@ -3,8 +3,8 @@ Here are some instructions to get esmBot up and running from source.
 Recommended system requirements:
 - 64-bit CPU/operating system
 - Quad-core CPU or better
-- 2GB or more of RAM
-- Linux-based operating system or virtual machine (Ubuntu 20.04 LTS is recommended)
+- 1GB or more of RAM
+- Linux-based operating system or virtual machine (Ubuntu 22.04 LTS is recommended)
 
 If you want to run the bot on Windows, [Windows Subsystem for Linux](https://docs.microsoft.com/en-us/windows/wsl/install-win10) is recommended. This guide is somewhat Linux-centric, so for now you're mostly on your own if you decide not to use WSL.
 
@@ -14,45 +14,38 @@ If you have any further questions regarding setup, feel free to ask in the #self
 #### 1. Install the required native dependencies.
 **Debian/Ubuntu**  
 ```sh
-sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libjpeg-dev libwebp-dev libpango1.0-dev libxml2-dev libltdl-dev liblqr-dev fonts-noto-color-emoji
+sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libmagick++-dev libvips-dev fonts-noto-color-emoji meson
 ```
 
 **Alpine**
 ```sh
-doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg zlib-dev libpng-dev libjpeg-turbo-dev freetype-dev fontconfig-dev libtool libwebp-dev pango-dev freetype fontconfig libltdl font-noto-emoji
+doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg imagemagick-dev vips-dev font-noto-emoji meson
 ```
 
 **Arch/Manjaro**
 ```sh
-sudo pacman -S git cmake pango ffmpeg npm imagemagick sqlite3 libltdl noto-fonts-emoji
+sudo pacman -S git cmake pango ffmpeg npm imagemagick libvips sqlite3 libltdl noto-fonts-emoji meson
 ```
 Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
 ***
 
-#### 2. Build ImageMagick.
+#### 2. Install libvips.
 
-ImageMagick is the core of esmBot's image processing commands. Unfortunately, however, most distributions include versions that are unsuitable for usage with esmBot, so we'll have to compile it ourselves.
-
-If you're on Arch/Manjaro, you can skip this step, as its ImageMagick build contains the necessary features.
+[libvips](https://github.com/libvips/libvips) is the core of esmBot's image processing commands. The latest version as of writing this (8.12.2) is recommended because it contains fixes to GIF handling; however, there's also missing feature in this version that is needed for the freeze command to work (see [libvips pull request #2709](https://github.com/libvips/libvips/pull/2709)). To fix this, you'll need to build libvips from source.
 
 Start by downloading the source and going into it:
 ```sh
-git clone https://github.com/ImageMagick/ImageMagick
-cd ImageMagick
+git clone https://github.com/libvips/libvips
+cd libvips
 ```
-From here, you can run the configure script. We add the `--with-modules` flag to prevent some errors that might pop up later on:
+From here, you can set up the build:
 ```sh
-./configure --with-modules
+meson setup --prefix=/usr --buildtype=release -Dnsgif=true build
 ```
-If that command finishes with no errors, we can start compiling it:
+If that command finishes with no errors, you can compile and install it:
 ```sh
-make
-```
-This command will likely take a bit, depending on your system's specs. Once that finishes, you can install the version of ImageMagick you just built:
-```sh
-sudo make install
-sudo ldconfig /usr/local/lib
+meson -C build install
 ```
 
 ***
@@ -182,16 +175,13 @@ The native image functions haven't been built. Run `npm run build` to build them
 ### Error: connect ECONNREFUSED 127.0.0.1:5432
 PostgreSQL isn't running, you should be able to start it with `sudo systemctl start postgresql`. If you don't intend to use PostgreSQL, you should take another look at your `DB` variable in the .env file.
 
-### Gifs from Tenor result in a "no decode delegate for this image format" error
-Tenor GIFs are actually stored as MP4s, which ImageMagick can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
+### Gifs from Tenor result in a "no decode delegate for this image format" or "improper image header" error
+Tenor GIFs are actually stored as MP4s, which libvips can't decode most of the time. You'll need to get a Tenor API key from [here](https://tenor.com/developer/keyregistration) and put it in the `TENOR` variable in .env.
 
 ### Emojis are missing in some commands
 Your system doesn't have an emoji font installed. You can install Google's emoji set with `sudo apt-get install fonts-noto-color-emoji` on Debian/Ubuntu systems, `doas apk add font-noto-emoji` on Alpine, and `sudo pacman -S noto-fonts-emoji` on Arch/Manjaro.
 
 If you want to use the same set that Discord and the main bot uses (Twemoji) then it's slightly more difficult. Go to https://koji.fedoraproject.org/koji/packageinfo?packageID=26306 and choose the latest build, then download the `noarch` RPM file. You'll then have to extract this file; most graphical tools (e.g. 7-Zip, Ark, The Unarchiver) should be able to extract this just fine, but on the command line you'll have to use the `rpm2cpio` tool. The font file should be inside the archive at `usr/share/fonts/Twemoji/Twemoji.ttf`; copy this to `/usr/share/fonts/Twemoji.ttf` (note the / at the beginning). After this, run `fc-cache -fv` and you should be good to go!
-
-### I keep getting a GLib error when running a command that uses text input, e.g. caption or meme
-If you're on Debian or Ubuntu, you can try compiling ImageMagick using the `--with-modules` flag or installing it using [IMEI](https://github.com/SoftCreatR/imei#readme).
 
 ### Sound/music commands do nothing
 Make sure Lavalink is running and started up completely. The bot skips loading sound commands if Lavalink is not present, so make sure it's running when the bot starts as well.
