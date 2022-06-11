@@ -12,19 +12,19 @@ If you have any further questions regarding setup, feel free to ask in the #self
 
 ## Setup
 #### 1. Install the required native dependencies.
-**Debian/Ubuntu**  
+**Debian (bookworm)/Ubuntu (22.04 or later)**  
 ```sh
-sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libmagick++-dev libvips-dev fonts-noto-color-emoji meson
+sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libmagick++-dev libvips-dev libcgif-dev libgirepository1.0-dev fonts-noto-color-emoji python3-pip libimagequant-dev
 ```
 
 **Alpine**
 ```sh
-doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg imagemagick-dev vips-dev font-noto-emoji meson
+doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg imagemagick-dev vips-dev font-noto-emoji py3-pip gobject-introspection-dev cgif-dev libimagequant-dev
 ```
 
 **Arch/Manjaro**
 ```sh
-sudo pacman -S git cmake pango ffmpeg npm imagemagick libvips sqlite3 libltdl noto-fonts-emoji meson
+sudo pacman -S git cmake pango ffmpeg npm imagemagick libvips sqlite3 libltdl noto-fonts-emoji python-pip gobject-introspection libcgif libimagequant
 ```
 Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
@@ -32,9 +32,13 @@ Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.arc
 
 #### 2. Install libvips.
 
-[libvips](https://github.com/libvips/libvips) is the core of esmBot's image processing commands. The latest version as of writing this (8.12.2) is recommended because it contains fixes to GIF handling; however, there's also missing feature in this version that is needed for the freeze command to work (see [libvips pull request #2709](https://github.com/libvips/libvips/pull/2709)). To fix this, you'll need to build libvips from source.
+[libvips](https://github.com/libvips/libvips) is the core of esmBot's image processing commands. The latest version as of writing this (8.12.2) is recommended because it contains fixes to GIF handling; however, there's also a missing feature in this version that is needed for the freeze command to work (see [libvips pull request #2709](https://github.com/libvips/libvips/pull/2709)). To fix this, you'll need to build libvips from source.
 
-Start by downloading the source and going into it:
+Start by installing the Meson build system:
+```sh
+pip install meson
+```
+Then, download the source and move into it:
 ```sh
 git clone https://github.com/libvips/libvips
 cd libvips
@@ -45,7 +49,9 @@ meson setup --prefix=/usr --buildtype=release -Dnsgif=true build
 ```
 If that command finishes with no errors, you can compile and install it:
 ```sh
-meson -C build install
+cd build
+meson compile
+meson install
 ```
 
 ***
@@ -91,7 +97,7 @@ If you would like to use the PostgreSQL database, view the setup instructions [h
 cd ~
 git clone --recurse-submodules https://github.com/esmBot/esmBot
 cd esmBot
-npm install
+npm install --legacy-peer-deps
 ```
 You'll also need to copy over some fonts for the image commands:
 ```sh
@@ -107,7 +113,7 @@ Lavalink is the audio server used by esmBot for soundboard commands and music pl
 
 Lavalink requires a Java (11 or 13) installation. You can use [SDKMAN](https://sdkman.io) to install Eclipse Temurin, a popular Java distribution:
 ```sh
-sdk install java 11.0.14-tem
+sdk install java 11.0.15-tem
 ```
 
 Initial setup is like this:
