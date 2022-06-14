@@ -14,17 +14,17 @@ If you have any further questions regarding setup, feel free to ask in the #self
 #### 1. Install the required native dependencies.
 **Debian (bookworm)/Ubuntu (22.04 or later)**  
 ```sh
-sudo apt-get install git build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libmagick++-dev libvips-dev libcgif-dev libgirepository1.0-dev fonts-noto-color-emoji python3-pip libimagequant-dev
+sudo apt-get install git curl build-essential cmake ffmpeg sqlite3 ttf-mscorefonts-installer libmagick++-dev libvips-dev libcgif-dev libgirepository1.0-dev fonts-noto-color-emoji python3-pip libimagequant-dev
 ```
 
 **Alpine**
 ```sh
-doas apk add git msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg imagemagick-dev vips-dev font-noto-emoji py3-pip gobject-introspection-dev cgif-dev libimagequant-dev
+doas apk add git curl msttcorefonts-installer python3 sqlite3 alpine-sdk cmake ffmpeg imagemagick-dev vips-dev font-noto-emoji py3-pip gobject-introspection-dev cgif-dev libimagequant-dev
 ```
 
 **Arch/Manjaro**
 ```sh
-sudo pacman -S git cmake pango ffmpeg npm imagemagick libvips sqlite3 libltdl noto-fonts-emoji python-pip gobject-introspection libcgif libimagequant
+sudo pacman -S git curl cmake pango ffmpeg npm imagemagick libvips sqlite3 libltdl noto-fonts-emoji python-pip gobject-introspection libcgif libimagequant
 ```
 Arch/Manjaro users: you'll also need to install [`ttf-ms-fonts`](https://aur.archlinux.org/packages/ttf-ms-fonts/) from the AUR.
 
@@ -60,12 +60,19 @@ meson install
 
 Node.js is the runtime that esmBot is built on top of. The bot requires version 15 or above to run.
 
+First things first, we'll need to install pnpm, the package manager used by the bot. Run the following to install it:
+```sh
+curl -fsSL https://get.pnpm.io/install.sh | sh -
+```
+
+Once you've done that, continue with the instructions for your operating system below.
+
 **Debian/Ubuntu**  
 You'll need a more recent version than what's provided in most Debian/Ubuntu-based distros. You can add a repository that contains a supported version by running this command:
 ```sh
 curl -fsSL https://deb.nodesource.com/setup_16.x | sudo bash -
 ```
-After that, you can install Node.js and NPM with this command:
+After that, you can install Node.js with this command:
 ```sh
 sudo apt-get install nodejs
 ```
@@ -97,7 +104,7 @@ If you would like to use the PostgreSQL database, view the setup instructions [h
 cd ~
 git clone --recurse-submodules https://github.com/esmBot/esmBot
 cd esmBot
-npm install --legacy-peer-deps
+pnpm install
 ```
 You'll also need to copy over some fonts for the image commands:
 ```sh
@@ -154,13 +161,13 @@ An overview of each of the variables in the `.env` file can be found [here](http
 
 Once everything else is set up, you can start the bot like so:
 ```sh
-npm start
+pnpm start
 ```
 If the bot starts successfully, you're done! You can invite the bot to your server by generating an invite link [here](https://discordapi.com/permissions.html#3533888).
 
 If you want the bot to run 24/7, you can use the [PM2](https://pm2.keymetrics.io) process manager. Install it using the following command:
 ```sh
-sudo npm i -g pm2
+pnpm add -g pm2
 ```
 
 Once you've done that, you can start the bot using the following command:
@@ -170,13 +177,13 @@ pm2 start app.js
 
 ***
 
-If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `npm install`.
+If you wish to update the bot to the latest version/commit at any time, just run `git pull` and `pnpm install`.
 
 ***
 
 ## Troubleshooting
 ### Error: Cannot find module './build/Release/image.node'
-The native image functions haven't been built. Run `npm run build` to build them.
+The native image functions haven't been built. Run `pnpm run build` to build them.
 
 ### Error: connect ECONNREFUSED 127.0.0.1:5432
 PostgreSQL isn't running, you should be able to start it with `sudo systemctl start postgresql`. If you don't intend to use PostgreSQL, you should take another look at your `DB` variable in the .env file.
