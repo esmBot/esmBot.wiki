@@ -4,7 +4,7 @@ To start, install Docker on your system via the instructions here: https://docs.
 Once you've installed Docker, you should clone the esmBot repo:
 ```sh
 cd ~
-git clone https://github.com/esmBot/esmBot
+git clone --recurse-submodules https://github.com/esmBot/esmBot
 cd esmBot
 ```
 Modify the `.env` file as described in step 5 of the manual setup. Make sure to change the `DB` option to this, however:
@@ -15,10 +15,10 @@ You should then modify the `servers.json` file to change the IP addresses of the
 ```json
 {
   "lava": [
-    { "id": "1", "host": "lavalink", "port": 2333, "password": "youshallnotpass", "local": true }
+    { "name": "localhost", "url": "localhost:2333", "auth": "youshallnotpass", "local": true }
   ],
   "image": [
-    { "server": "api", "auth": "verycoolpass100" }
+    { "server": "api", "auth": "verycoolpass100", "tls": false }
   ]
 }
 ```
