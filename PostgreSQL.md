@@ -1,1 +1,1 @@
-Moved to https://github.com/esmBot/esmBot/blob/master/docs/postgresql.md
+Moved to https://esmbot.github.io/esmBot/postgresql
