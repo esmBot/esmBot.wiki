@@ -1,1 +1,1 @@
-Moved to https://github.com/esmBot/esmBot/blob/master/docs/docker.md
+Moved to https://esmbot.github.io/esmBot/docker
