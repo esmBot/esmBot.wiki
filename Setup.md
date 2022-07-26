@@ -1,1 +1,1 @@
-Moved to https://github.com/esmBot/esmBot/blob/master/docs/setup.md
+Moved to https://esmbot.github.io/esmBot/setup
